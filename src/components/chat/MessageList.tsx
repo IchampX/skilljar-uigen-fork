@@ -89,7 +89,7 @@ export function MessageList({ messages, isLoading }: MessageListProps) {
                                   toolName: tool.toolName,
                                   state: tool.state === 'result' && tool.result ? 'result' : 'pending',
                                   args: tool.args,
-                                  result: tool.result
+                                  result: tool.state === 'result' ? tool.result : undefined
                                 }}
                               />
                             );
