@@ -1,6 +1,6 @@
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { useRouter } from 'next/navigation';
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from 'vitest';
 import { useAuth } from '@/hooks/use-auth';
 import { signIn as signInAction, signUp as signUpAction } from '@/actions';
 import { getAnonWorkData, clearAnonWork } from '@/lib/anon-work-tracker';
@@ -35,12 +35,12 @@ vi.mock('@/actions/create-project', () => ({
 
 describe('useAuth', () => {
   const mockPush = vi.fn();
-  const mockSignInAction = vi.fn();
-  const mockSignUpAction = vi.fn();
-  const mockGetAnonWorkData = vi.fn();
-  const mockClearAnonWork = vi.fn();
-  const mockGetProjects = vi.fn();
-  const mockCreateProject = vi.fn();
+  const mockSignInAction = signInAction as unknown as Mock;
+  const mockSignUpAction = signUpAction as unknown as Mock;
+  const mockGetAnonWorkData = getAnonWorkData as unknown as Mock;
+  const mockClearAnonWork = clearAnonWork as unknown as Mock;
+  const mockGetProjects = getProjects as unknown as Mock;
+  const mockCreateProject = createProject as unknown as Mock;
 
   beforeEach(() => {
     vi.mocked(useRouter).mockReturnValue({
